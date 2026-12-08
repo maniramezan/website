@@ -17,15 +17,16 @@ import {
   SiX
 } from "react-icons/si";
 import { BrowserRouter, Link, Route, Routes, useLocation, useParams, useSearchParams } from "react-router-dom";
-import { AnimatePresence, LazyMotion, m, MotionConfig, useScroll, useSpring } from "motion/react";
+import { LazyMotion, m, MotionConfig, useScroll, useSpring } from "motion/react";
 import blogData from "./generated/blog-posts.json";
 import { canonicalUrl, notFoundMeta, pageMeta, postMeta } from "./seo";
 
 import {
   podcasts,
   profile,
-  openSourceGroups,
+  resumeEducation,
   resumeExperience,
+  resumeProjectGroups,
   resumeSkillGroups,
   socials,
   siteCopy,
@@ -67,7 +68,7 @@ function preparePostHtml(html) {
     .replace(/<pre\b([^>]*)>/g, (_, attributes) => `<pre${attributes.replace(/\s+tabindex="[^"]*"/g, "")} tabindex="0">`)
     .replace(/<h([2-4])([^>]*)>/g, (_, level, attributes) => {
       sectionIndex += 1;
-      return `<h${level}${attributes.replace(/\s+id="[^"]*"/g, "")} id="section-${sectionIndex}">`;
+      return `<h${level}${attributes.replace(/\s+(?:id|tabindex)="[^"]*"/g, "")} id="section-${sectionIndex}" tabindex="-1">`;
     });
 }
 
@@ -293,29 +294,15 @@ function ThemeToggle({ theme, onToggleTheme }) {
   const nextTheme = theme === "dark" ? "light" : "dark";
   const Icon = theme === "dark" ? HiOutlineSun : HiOutlineMoon;
   return (
-    <m.button
+    <button
       type="button"
       onClick={onToggleTheme}
       className="theme-button interactive-focus"
       aria-label={`Switch to ${nextTheme} mode`}
       title={`Switch to ${nextTheme} mode`}
-      whileHover={{ scale: 1.08 }}
-      whileTap={{ scale: 0.92 }}
-      transition={{ type: "spring", stiffness: 400, damping: 17 }}
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <m.span
-          key={theme}
-          className="inline-flex"
-          initial={{ opacity: 0, rotate: -90, scale: 0.5 }}
-          animate={{ opacity: 1, rotate: 0, scale: 1 }}
-          exit={{ opacity: 0, rotate: 90, scale: 0.5 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-        >
-          <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
-        </m.span>
-      </AnimatePresence>
-    </m.button>
+      <Icon className="h-5 w-5" aria-hidden="true" />
+    </button>
   );
 }
 
@@ -483,6 +470,7 @@ function TalkCard({ talk }) {
               href={youtubeWatchHref}
               target="_blank"
               rel="noreferrer"
+              aria-label={`Watch on YouTube: ${talk.title}`}
               className="inline-link interactive-focus text-sm"
             >
               Watch on YouTube →
@@ -493,6 +481,7 @@ function TalkCard({ talk }) {
               href={talk.kodecoUrl}
               target="_blank"
               rel="noreferrer"
+              aria-label={`Watch on Kodeco: ${talk.title}`}
               className={`interactive-focus text-sm font-bold no-underline transition-colors duration-150 ${
                 hasEmbed ? "text-[var(--text-muted)] hover:text-[var(--text-strong)]" : "inline-link"
               }`}
@@ -505,6 +494,7 @@ function TalkCard({ talk }) {
               href={talk.url}
               target="_blank"
               rel="noreferrer"
+              aria-label={`View slides: ${talk.title}`}
               className={`interactive-focus text-sm font-bold no-underline transition-colors duration-150 ${
                 hasEmbed ? "text-[var(--text-muted)] hover:text-[var(--text-strong)]" : "inline-link"
               }`}
@@ -542,11 +532,10 @@ function PageFooter() {
   );
 }
 
-function SectionHeading({ id, label, title, description, to, linkLabel }) {
+function SectionHeading({ id, title, description, to, linkLabel }) {
   return (
     <div className="section-heading">
       <div>
-        <p className="section-kicker">{label}</p>
         <h2 id={id}>{title}</h2>
         {description && <p className="section-description">{description}</p>}
       </div>
@@ -578,12 +567,11 @@ function HomePage() {
       <div className="home-columns">
         <section className="writing-preview" aria-labelledby="home-writing-title">
           <div>
-            <SectionHeading id="home-writing-title" label="Writing" title={copy.writingTitle} description={copy.writingDescription} to="/blogs" linkLabel={copy.allPosts} />
+            <SectionHeading id="home-writing-title" title={copy.writingTitle} description={copy.writingDescription} to="/blogs" linkLabel={copy.allPosts} />
           </div>
           {posts.length ? posts.slice(0, 3).map(post => <PostCard key={post.id} post={post} />) : <p>{siteCopy.writing.emptyArchive}</p>}
         </section>
         <aside className="about-sidebar" aria-labelledby="about-title">
-          <p className="section-kicker">Behind the work</p>
           <h2 id="about-title">{copy.aboutTitle}</h2>
           <p className="about-description">{copy.aboutDescription}</p>
           <Link to="/resume" className="text-link interactive-focus">{copy.aboutLink}<HiOutlineArrowUpRight aria-hidden="true" /></Link>
@@ -600,7 +588,7 @@ function HomePage() {
       </div>
 
       <section className="speaking-preview" aria-labelledby="home-speaking-title">
-        <div><SectionHeading id="home-speaking-title" label="Speaking" title={copy.talksTitle} description={copy.talksDescription} to="/talks" linkLabel={copy.allTalks} /></div>
+        <SectionHeading id="home-speaking-title" title={copy.talksTitle} description={copy.talksDescription} to="/talks" linkLabel={copy.allTalks} />
         {talkList.slice(0, 3).map(talk => (
           <Link key={talk.title} to={`/talks#${talkAnchor(talk)}`} className="talk-row interactive-focus">
             <span className="talk-year">{talk.year}</span><h3>{talk.title}</h3><span className="talk-venue">{talk.venue}</span><HiOutlineArrowUpRight aria-hidden="true" />
@@ -685,11 +673,6 @@ function TalksListPage() {
 }
 
 function ResumePage() {
-  const [showAllOpenSource, setShowAllOpenSource] = useState(false);
-  const openSourceProjectCount = openSourceGroups.reduce(
-    (total, group) => total + group.projects.length,
-    0
-  );
   usePageMeta(pageMeta["/resume"]);
 
   return (
@@ -708,9 +691,8 @@ function ResumePage() {
           </nav>
         </header>
 
-        {/* Experience */}
-        <section id="experience" className="resume-section py-10 border-b border-[var(--border)]">
-          <h2 className="section-kicker mb-6">Experience</h2>
+        <section className="resume-section py-10 border-b border-[var(--border)]">
+          <h2 id="experience" tabIndex={-1} className="section-kicker mb-6">Experience</h2>
           {resumeExperience.map((job, i) => (
             <div
               key={i}
@@ -748,18 +730,36 @@ function ResumePage() {
           ))}
         </section>
 
-        {/* Community */}
-        <section id="community" className="resume-section py-10 border-b border-[var(--border)]">
-          <h2 className="section-kicker section-kicker-rose mb-6">Community</h2>
+        <section className="resume-section py-10 border-b border-[var(--border)]" aria-labelledby="projects">
+          <h2 id="projects" tabIndex={-1} className="section-kicker section-kicker-lilac mb-6">Projects</h2>
+          {resumeProjectGroups.map(group => (
+            <div key={group.label} className="resume-project-group">
+              <h3 className="font-display text-xl text-[var(--text-strong)]">{group.label}</h3>
+              <ul className="resume-project-list">
+                {group.projects.map(project => (
+                  <li key={project.url}>
+                    <a href={project.url} target="_blank" rel="noreferrer" className="inline-link interactive-focus">
+                      {project.name}
+                    </a>
+                    <p>{project.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+
+        <section className="resume-section py-10 border-b border-[var(--border)]">
+          <h2 id="community" tabIndex={-1} className="section-kicker section-kicker-rose mb-6">Community</h2>
           <div className="space-y-6">
             <div>
               <div className="flex flex-wrap items-baseline gap-x-2">
-                <p className="font-display text-lg text-[var(--text-strong)]">Kodeco</p>
+                <h3 className="font-display text-lg text-[var(--text-strong)]">Kodeco</h3>
                 <span className="text-sm text-[var(--text-soft)]">Feb 2020 – Present</span>
               </div>
               <ul className="mt-2 space-y-1">
                 {[
-                  "Technical and article editor for iOS and AI tutorials and educational content.",
+                  "Edit iOS and AI tutorials for technical accuracy and code quality.",
                   "Discord moderator, supporting the developer community on Apple-platform topics.",
                   "Bootcamp moderator for Becoming an iOS Developer and Introduction to Apple Intelligence."
                 ].map((note, i) => (
@@ -772,13 +772,13 @@ function ResumePage() {
             </div>
             <div>
               <div className="flex flex-wrap items-baseline gap-x-2">
-                <p className="font-display text-lg text-[var(--text-strong)]">RightOn Education</p>
+                <h3 className="font-display text-lg text-[var(--text-strong)]">RightOn Education</h3>
                 <span className="text-sm text-[var(--text-soft)]">Feb 2020 – Present</span>
               </div>
               <ul className="mt-2 space-y-1">
                 {[
-                  "Converted an existing proof of concept into a React Native MVP and designed its backend architecture on AWS.",
-                  "Mentor the lead engineer on product and technical architecture, including web, backend, and agentic AI systems."
+                  "Turned a proof of concept into a React Native MVP and designed its AWS backend.",
+                  "Mentor the lead engineer on product development, architecture, and engineering decisions across web, backend, and agentic AI systems."
                 ].map((note, i) => (
                   <li key={i} className="flex gap-2 text-base leading-7 text-[var(--text-muted)]">
                     <span className="shrink-0 text-[var(--text-soft)] select-none">–</span>
@@ -788,7 +788,7 @@ function ResumePage() {
               </ul>
             </div>
             <div>
-              <p className="font-display text-lg text-[var(--text-strong)]">Podcasts</p>
+              <h3 className="font-display text-lg text-[var(--text-strong)]">Podcasts</h3>
               <ul className="mt-2 space-y-1.5">
                 {podcasts.map(podcast => (
                   <li key={podcast.url} className="flex gap-2 text-base leading-7 text-[var(--text-muted)]">
@@ -810,77 +810,20 @@ function ResumePage() {
               </ul>
             </div>
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="font-display text-lg text-[var(--text-strong)]">Open Source</p>
-                <button
-                  type="button"
-                  className="resume-toggle-button interactive-focus"
-                  aria-expanded={showAllOpenSource}
-                  onClick={() => setShowAllOpenSource(isExpanded => !isExpanded)}
-                >
-                  {showAllOpenSource ? "Show fewer" : `Show all ${openSourceProjectCount} repos`}
-                </button>
-              </div>
-              <ul className="mt-2 space-y-1.5">
-                {openSourceGroups.map(group => (
-                  <li key={group.id}>
-                    <div className="flex gap-2 text-base leading-7 text-[var(--text-muted)]">
-                      <span className="shrink-0 text-[var(--text-soft)] select-none">–</span>
-                      <span>
-                        <a
-                          href={group.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-link interactive-focus"
-                        >
-                          {group.name}
-                        </a>
-                        {" "}— {group.description}
-                      </span>
-                    </div>
-                    {showAllOpenSource ? (
-                      <ul className="mt-1 ml-6 space-y-1">
-                        {group.projects.map(project => (
-                          <li
-                            key={project.name}
-                            className="flex gap-2 text-[0.94rem] leading-7 text-[var(--text-soft)]"
-                          >
-                            <span className="shrink-0 select-none">·</span>
-                            <span>
-                              <a
-                                href={project.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-link interactive-focus"
-                              >
-                                {project.name}
-                              </a>
-                              {" "}— {project.description}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="font-display text-lg text-[var(--text-strong)]">Conference Speaking &amp; Presentations</p>
+              <h3 className="font-display text-lg text-[var(--text-strong)]">Conference Speaking &amp; Presentations</h3>
               <p className="mt-1 text-base leading-7 text-[var(--text-muted)]">
-                Presented at iOSoho and Kodeco on iOS architecture, modularization, testing, release automation, and Apple Intelligence.
+                Presented at iOSoho and Kodeco on mobile architecture, modularization, testing infrastructure, release automation, and Apple Intelligence.
               </p>
             </div>
           </div>
         </section>
 
-        {/* Skills */}
-        <section id="skills" className="resume-section py-10">
-          <h2 className="section-kicker section-kicker-lilac mb-6">Skills</h2>
+        <section className="resume-section py-10 border-b border-[var(--border)]">
+          <h2 id="skills" tabIndex={-1} className="section-kicker section-kicker-lilac mb-6">Skills</h2>
           <div className="space-y-5">
             {resumeSkillGroups.map(group => (
               <div key={group.label}>
-                <p className="text-xs font-semibold text-[var(--text-soft)] mb-2 tracking-widest">{toUpperPreserved(group.label)}</p>
+                <h3 className="text-xs font-semibold text-[var(--text-soft)] mb-2 tracking-widest">{toUpperPreserved(group.label)}</h3>
                 <div className="flex flex-wrap gap-2">
                   {group.skills.map(skill => (
                     <span
@@ -894,6 +837,18 @@ function ResumePage() {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="resume-section py-10">
+          <h2 id="education" tabIndex={-1} className="section-kicker mb-6">Education</h2>
+          <ul className="space-y-5">
+            {resumeEducation.map(({ school, degree, year }) => (
+              <li key={school}>
+                <h3 className="font-display text-lg text-[var(--text-strong)]">{school}</h3>
+                <p className="mt-1 text-base leading-7 text-[var(--text-muted)]">{degree} · {year}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         </main>

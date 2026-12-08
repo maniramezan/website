@@ -4,7 +4,7 @@ export const profile = {
   role: "Founder, Arjang Consulting",
   email: "mani@arjangconsulting.com",
   shortBio:
-    "Staff iOS engineer with 12+ years architecting and delivering mobile applications at LinkedIn, Amazon, and other technology companies. I specialize in native iOS architecture, consumer applications, performance optimization, and full-stack development, and I have experience building AI-powered mobile products, leading cross-functional initiatives, and mentoring engineers.",
+    "Staff software engineer and hands-on tech lead with 12+ years building mobile apps at Capital One, LinkedIn, and Amazon. I lead cross-functional initiatives, mentor engineers, and build native mobile products and developer tools for testing, release automation, and AI-assisted workflows.",
   links: {
     linkedin: "https://www.linkedin.com/in/maniramezan",
     github: "https://github.com/maniramezan",
@@ -107,118 +107,129 @@ export const talks = [
   }
 ];
 
-// Grouped by organization so the resume stays scannable: each group carries a
-// one-line summary, and expanding the section reveals the individual repositories.
-export const openSourceGroups = [
+export const resumeProjectGroups = [
   {
-    id: "shipitswifty",
-    name: "ShipItSwifty",
-    url: "https://github.com/ShipItSwifty",
-    description:
-      "Swift-native release automation for iOS and Android. A single declarative Shipfile drives the build → archive → distribute pipeline, and dedicated MCP servers put App Store Connect, Xcode Cloud, and Google Play release state in reach of AI agents.",
+    label: "MCPs",
     projects: [
       {
-        name: "shipitswifty",
-        description:
-          "The CLI and library behind the pipeline, covering code signing, metadata, and App Store Connect / Google Play submission.",
-        url: "https://github.com/ShipItSwifty/shipitswifty"
-      },
-      {
-        name: "app-store-connect-mcp",
-        description:
-          "App Store Connect and Xcode Cloud Swift client, plus an MCP server for investigating CI failures with AI agents.",
+        name: "App Store Connect MCP",
+        description: "Swift SDK and MCP server for investigating Xcode Cloud failures, reviewing test results, and checking TestFlight and App Store submission status.",
         url: "https://github.com/ShipItSwifty/app-store-connect-mcp"
       },
       {
-        name: "google-play-store-mcp",
-        description:
-          "Swift clients for Google service-account auth and the Play Developer API, plus an MCP server exposing Play release state to AI agents.",
+        name: "Google Play MCP",
+        description: "Swift SDKs and an MCP server for managing Google Play releases and investigating crashes and ANRs with Android vitals.",
         url: "https://github.com/ShipItSwifty/google-play-store-mcp"
       }
     ]
   },
   {
-    id: "arjang",
-    name: "Arjang Consulting",
-    url: "https://github.com/ArjangConsulting",
-    description:
-      "Test and mock infrastructure for native mobile, built to be driven as comfortably by AI agents as by hand.",
+    label: "Tooling",
     projects: [
       {
+        name: "ShipItSwifty",
+        description: "Swift-native CLI and framework for building, signing, testing, and distributing iOS and Android apps from a declarative Shipfile.",
+        url: "https://github.com/ShipItSwifty/shipitswifty"
+      },
+      {
         name: "amoo-ai",
-        description:
-          "Drives iOS and Android devices and simulators to author and run automated tests, including an MCP server for AI agents.",
+        description: "Mobile testing framework with deterministic device automation and native XCUITest and Espresso test generation for engineers and AI agents.",
         url: "https://github.com/ArjangConsulting/amoo-ai"
       },
       {
-        name: "amoo-studio",
-        description: "Kotlin Multiplatform desktop GUI for the amoo tooling.",
-        url: "https://github.com/ArjangConsulting/amoo-studio"
+        name: "Moqserver",
+        description: "API mocking platform built with Swift, Vapor, and Compose Multiplatform. Supports isolated parallel test sessions, network simulation, and native mobile test integrations.",
+        url: "https://github.com/ArjangConsulting/moqserver"
       },
       {
-        name: "moqserver",
-        description:
-          "Mock server generator with a Swift Vapor backend and a desktop app to customize API responses.",
-        url: "https://github.com/ArjangConsulting/moqserver"
+        name: "amoo-studio",
+        description: "Compose Multiplatform desktop interface for the amoo testing tools.",
+        url: "https://github.com/ArjangConsulting/amoo-studio"
       }
     ]
   },
   {
-    id: "personal",
-    name: "Personal libraries",
-    url: "https://github.com/maniramezan",
-    description:
-      "Swift and Kotlin libraries I maintain and lean on in my own work — shell scripting, keychain, networking, and shared UI components.",
+    label: "Libraries",
     projects: [
       {
-        name: "SwiftyShell",
-        description:
-          "Type-safe shell support for Swift. Models tools, subcommands, flags, pipelines, and workflows as Swift values — compiler-enforced and testable via MockExecutor, with typed wrappers for Git, Grep, Brew, and more.",
-        url: "https://github.com/maniramezan/SwiftyShell"
-      },
-      {
         name: "SwiftyChain",
-        description:
-          "Swift 6 keychain wrapper for Apple platforms. A typed Keychain actor for async-safe access and an @KeychainStorage property wrapper for simple optional values.",
+        description: "Swift 6 Keychain access with a typed actor and an @KeychainStorage property wrapper.",
         url: "https://github.com/maniramezan/SwiftyChain"
       },
       {
+        name: "credential-keychain-kotlin",
+        description: "Kotlin Multiplatform credential storage backed by each platform’s secure storage.",
+        url: "https://github.com/maniramezan/credential-keychain-kotlin"
+      },
+      {
         name: "SwiftyNetwork",
-        description:
-          "Modern Swift networking library with async/await, built-in caching, authentication, and type-safe endpoints.",
+        description: "Async Swift networking with caching, authentication, and type-safe endpoints.",
         url: "https://github.com/maniramezan/SwiftyNetwork"
       },
       {
-        name: "SwiftUIComponents",
-        description: "Reusable custom components for SwiftUI apps.",
-        url: "https://github.com/maniramezan/SwiftUIComponents"
-      },
-      {
-        name: "SwiftCommons",
-        description: "Shared Swift utilities and helpers for reusable app code.",
-        url: "https://github.com/maniramezan/SwiftCommons"
-      },
-      {
-        name: "UserDefaultMacro",
-        description:
-          "Swift macros that reduce boilerplate when working with UserDefaults-backed storage.",
-        url: "https://github.com/maniramezan/UserDefaultMacro"
-      },
-      {
-        name: "ComposeUIComponents",
-        description: "Reusable UI components for Kotlin and Android Compose projects.",
-        url: "https://github.com/maniramezan/ComposeUIComponents"
-      },
-      {
         name: "kenwork",
-        description: "Android networking library with caching and authentication support.",
+        description: "Android networking library with caching and authentication.",
         url: "https://github.com/maniramezan/kenwork"
       },
       {
         name: "kommon",
-        description:
-          "Kotlin-first library of helper methods focused on Android features and shared utilities.",
+        description: "Shared Kotlin utilities and design-system foundations.",
         url: "https://github.com/maniramezan/kommon"
+      },
+      {
+        name: "ComposeUIComponents",
+        description: "Reusable UI components for Android and Jetpack Compose.",
+        url: "https://github.com/maniramezan/ComposeUIComponents"
+      },
+      {
+        name: "KMPComponents",
+        description: "Reusable Compose Multiplatform UI components for Android, iOS, desktop, and web.",
+        url: "https://github.com/ArjangConsulting/KMPComponents"
+      },
+      {
+        name: "SwiftUIComponents",
+        description: "Reusable components for SwiftUI apps.",
+        url: "https://github.com/maniramezan/SwiftUIComponents"
+      },
+      {
+        name: "SwiftUICalendar",
+        description: "Customizable SwiftUI calendars with single, range, and multiple selection.",
+        url: "https://github.com/maniramezan/SwiftUICalendar"
+      },
+      {
+        name: "SwiftyShell",
+        description: "Type-safe, testable shell commands and pipelines in Swift.",
+        url: "https://github.com/maniramezan/SwiftyShell"
+      },
+      {
+        name: "SwiftCommons",
+        description: "Shared Swift utilities for reusable app code.",
+        url: "https://github.com/maniramezan/SwiftCommons"
+      },
+      {
+        name: "UserDefaultMacro",
+        description: "Swift macros for UserDefaults-backed storage.",
+        url: "https://github.com/maniramezan/UserDefaultMacro"
+      },
+      {
+        name: "SwiftTestCommons",
+        description: "Shared Swift helpers for async tests, fixtures, and UI tests.",
+        url: "https://github.com/maniramezan/SwiftTestCommons"
+      },
+      {
+        name: "KotlinTestCommons",
+        description: "Shared test helpers for Kotlin, Android, and Compose Multiplatform.",
+        url: "https://github.com/maniramezan/KotlinTestCommons"
+      }
+    ]
+  },
+  {
+    label: "Apps",
+    projects: [
+      {
+        name: "Jot: Habit Tracker & Calendar",
+        description: "Privacy-focused iPhone and iPad app for tracking customizable habits and logging daily activity on a visual calendar.",
+        url: "https://apps.apple.com/us/app/jot-habit-tracker-calendar/id6779810169"
       }
     ]
   }
@@ -240,10 +251,11 @@ export const resumeExperience = [
     companyUrl: "https://www.capitalone.com",
     period: "Feb 2026 – Present",
     notes: [
-      "Provide technical leadership for a four-engineer mobile team, partnering with backend, product, and engineering teams on architecture, feature design, and code quality.",
-      "Coordinate AOC Accept across multiple teams, expanding native mobile adoption by transitioning customer experiences from web to mobile.",
-      "Reduced flaky tests and manual regression testing by ~90% on iOS and ~85% on Android through mobile test automation improvements.",
-      "Lead adoption of AI-assisted development through tooling, agentic workflows, and hands-on engineering training."
+      "Lead architecture, feature design, and code quality for a four-engineer mobile team in partnership with Product and Backend.",
+      "Drive a cross-team initiative to move the joint account ownership flow from web to native mobile.",
+      "Expand the team’s iOS and Android capabilities and enable mobile engineers to contribute to backend-for-frontend design and implementation.",
+      "Improved test reliability and maintainability, reducing duplicated tests by ~50% and failing and flaky tests by ~90% on iOS and ~85% on Android.",
+      "Explore spec-driven development and agentic workflows with Claude Code and Windsurf, and lead hands-on workshops on AI development practices."
     ]
   },
   {
@@ -252,9 +264,8 @@ export const resumeExperience = [
     companyUrl: "https://arjang.consulting",
     period: "May 2023 – Present",
     notes: [
-      "Develop and maintain [Jot: Habit Tracker & Calendar](https://apps.apple.com/us/app/jot-habit-tracker-calendar/id6779810169), a privacy-focused consumer application focused on customization and daily tracking.",
-      "Build open-source mobile developer tools, including [ShipItSwifty](https://github.com/ShipItSwifty) for release automation, [amoo-ai](https://github.com/arjangconsulting/amoo-ai) for AI-assisted testing, and [moqserver](https://github.com/arjangconsulting/moqserver) for UI test infrastructure.",
-      "Extend mobile developer tooling with Model Context Protocol (MCP) integrations, enabling AI agents to automate [App Store](https://github.com/ShipItSwifty/app-store-connect-mcp) and [Google Play](https://github.com/ShipItSwifty/google-play-store-mcp) workflows."
+      "Build and maintain open-source mobile tools for release automation, device testing, and API mocking, plus Swift SDKs and MCP integrations for App Store Connect and Google Play.",
+      "Develop and maintain Jot, a privacy-focused habit tracker and calendar for iPhone and iPad."
     ]
   },
   {
@@ -262,11 +273,13 @@ export const resumeExperience = [
     company: "LinkedIn",
     period: "Jun 2021 – Feb 2026",
     notes: [
-      "Led the architectural redesign of Sponsored Messaging using LinkedIn's in-house server-driven UI (SDUI) framework, designing Java/gRPC backend services and Kotlin DSL components while aligning client-side architecture and reusable UI components across Sponsored Messaging and Messaging teams.",
-      "Developed Apollo GraphQL code-generation plugins for Kotlin, introducing convenience initializers that simplify nullability handling and reduce boilerplate when consuming generated GraphQL APIs.",
-      "Led a new app deep-linking initiative that unblocked an estimated $24M in revenue.",
-      "Modernized [LayoutTest-iOS](https://github.com/linkedin/LayoutTest-iOS), a shared snapshot-testing library used across LinkedIn applications and by external developers, introducing more idiomatic Swift APIs and reducing test-authoring boilerplate.",
-      "Led the Sponsored Messaging mobile team across iOS and Android, mentoring engineers and conducting iOS workshops for new hires."
+      "Led a four-engineer Sponsored Messaging team across iOS and Android, setting technical direction, mentoring engineers, running iOS workshops for new hires, and improving code sharing with the flagship Messaging team.",
+      "Owned architecture, planning, and delivery for the greenfield Sponsored Messaging redesign during LinkedIn’s server-driven UI migration. Coordinated two engineers and built full-stack features with Kotlin DSL, Java, GraphQL, and gRPC.",
+      "Resolved a social authentication issue in advertiser deep links across legacy and server-driven UI flows, unblocking an estimated $24M in revenue.",
+      "Championed the Not Interested feature and unified organic and sponsored messaging experiences, partnering with Product and Design on A/B experiments, success metrics, and rollout.",
+      "Developed Apollo GraphQL code-generation plugins for Kotlin that simplify nullability handling and reduce boilerplate in generated API clients.",
+      "Modernized [LayoutTest-iOS](https://github.com/linkedin/LayoutTest-iOS), a snapshot-testing library used across LinkedIn and by external developers, with idiomatic Swift APIs that simplify test authoring.",
+      "Improved production reliability through crash monitoring, root cause analysis, and issue resolution."
     ]
   },
   {
@@ -275,7 +288,7 @@ export const resumeExperience = [
     period: "Nov 2019 – Jun 2021",
     notes: [
       "Integrated Comixology features and business logic into the Amazon Kindle codebase, designing a Swift framework to enable a Swift-first approach within the existing Objective-C codebase.",
-      "Refactored release automation, reducing release time by 30%.",
+      "Refactored Fastlane release automation so engineers could run releases locally, reducing release time by 30%.",
       "Created a troubleshooting knowledge base adopted by 40+ engineers across three teams.",
       "Interviewed, onboarded, and mentored engineers."
     ]
@@ -286,7 +299,9 @@ export const resumeExperience = [
     period: "Sep 2017 – Nov 2019",
     notes: [
       "Led product ideation and implementation of iMessage and Siri integrations.",
-      "Modernized the iOS architecture and dependency management, reducing compile time by 21%.",
+      "Owned iOS CI/CD and built modularization tooling, reducing compile time by 21%.",
+      "Analyzed startup performance and migrated dependencies to static libraries and Swift Package Manager.",
+      "Improved reliability and runtime performance by investigating production crashes and resolving scrolling issues.",
       "Consolidated four app targets into one and refactored the codebase, eliminating ~200 compile-time warnings."
     ]
   },
@@ -295,8 +310,8 @@ export const resumeExperience = [
     company: "VenueNext",
     period: "Sep 2015 – Sep 2017",
     notes: [
-      "Developed iOS and Android features for a server-driven UI platform supporting white-label applications for six Fortune 500 customers.",
-      "Built CI/CD pipelines to automate builds and releases for ~18 white-label iOS and Android apps, reducing build times by 45% per platform.",
+      "Developed native iOS and Android features for a server-driven UI platform supporting white-label apps for six Fortune 500 customers.",
+      "Built CI/CD pipelines for ~18 enterprise and App Store apps across iOS and Android, reducing build times by 45% per platform.",
       "Collaborated with Product, Design, and an offshore engineering team on feature development, roadmap priorities, and cross-time-zone delivery."
     ]
   },
@@ -315,17 +330,31 @@ export const resumeExperience = [
     company: "Chargoon",
     period: "Feb 2008 – Jun 2011",
     notes: [
-      "Developed full-stack enterprise applications and system integrations using .NET, MS SQL, and WCF."
+      "Developed full-stack enterprise applications and system integrations using .NET, SQL Server, and Windows Communication Foundation (WCF)."
     ]
   }
 ];
 
 export const resumeSkillGroups = [
   { label: "Languages", skills: ["Swift", "Objective-C", "Kotlin", "Java", "JavaScript", "TypeScript", "SQL"] },
-  { label: "Mobile", skills: ["iOS", "UIKit", "SwiftUI", "Swift Concurrency", "Android", "React Native"] },
-  { label: "AI & Developer Tooling", skills: ["AI Agents", "Model Context Protocol (MCP)", "AI-Assisted Development"] },
-  { label: "Backend & Cloud", skills: ["gRPC", "GraphQL", "Firebase", "Google Cloud", "AWS"] },
-  { label: "CI/CD & Testing", skills: ["GitHub Actions", "CircleCI", "Bitrise", "Xcode Cloud", "Fastlane", "XCTest", "UI Automation", "Snapshot Testing"] }
+  {
+    label: "Mobile & Architecture",
+    skills: ["iOS", "Android", "SwiftUI", "UIKit", "Swift Concurrency", "React Native", "Server-Driven UI (SDUI)", "SDK Development", "Modular Architecture", "Swift Package Manager", "Runtime Performance Optimization"]
+  },
+  {
+    label: "AI Engineering",
+    skills: ["LLM Integration", "AI Agents", "Model Context Protocol (MCP)", "Agentic Workflows", "Spec-Driven Development", "Claude Code", "Windsurf"]
+  },
+  {
+    label: "Developer Productivity & Testing",
+    skills: ["CI/CD", "Build & Release Automation", "Code Generation", "Compiler Plugins", "GitHub Actions", "CircleCI", "Bitrise", "Xcode Cloud", "Fastlane", "XCTest", "XCUITest", "Espresso", "Snapshot Testing", "UI Automation", "API Mocking", "Crash Diagnostics"]
+  },
+  { label: "Backend & Cloud", skills: ["gRPC", "GraphQL", "REST", "Vapor", "Firebase", "Google Cloud", "AWS"] }
+];
+
+export const resumeEducation = [
+  { school: "University of Texas at San Antonio", degree: "M.S. in Computer Science, Software Engineering", year: 2013 },
+  { school: "Islamic Azad University, Tehran North Branch", degree: "B.S. in Computer Engineering", year: 2011 }
 ];
 
 export const siteCopy = {
@@ -342,9 +371,9 @@ export const siteCopy = {
     introduction: "I’m Mani, a staff-level iOS engineer and founder. I build mobile products, lead teams, and share what I learn along the way.",
     writingLabel: "Explore the writing",
     contactLabel: "Get in touch",
-    writingTitle: "Notes from the work.",
+    writingTitle: "Recent writing",
     writingDescription: "Practical ideas on testing, architecture, and the craft of building software.",
-    aboutTitle: "A little context.",
+    aboutTitle: "About",
     aboutDescription: "12+ years building mobile applications at LinkedIn, Amazon, and other technology companies. My work spans native iOS architecture, consumer apps, performance optimization, and full-stack development. Today I lead a mobile team at Capital One and build developer tools through Arjang Consulting.",
     aboutLink: "More about my work",
     currentTitle: "Currently",
@@ -352,7 +381,7 @@ export const siteCopy = {
       { title: "Leading mobile at Capital One", description: "Building products and helping a team do its best work.", to: "/resume" },
       { title: "Building Arjang Consulting", description: "Developer tools, test automation, and open source.", url: "https://arjang.consulting" }
     ],
-    talksTitle: "Ideas, out loud.",
+    talksTitle: "Recent talks",
     talksDescription: "Talks and conversations with the developer community.",
     allPosts: "All writing",
     allTalks: "All talks"
@@ -377,7 +406,7 @@ export const siteCopy = {
   resume: {
     eyebrow: "The work so far",
     description: profile.shortBio,
-    sections: ["Experience", "Community", "Skills"]
+    sections: ["Experience", "Projects", "Community", "Skills", "Education"]
   },
   footer: {
     eyebrow: "Keep the conversation going",

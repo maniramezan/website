@@ -19,6 +19,21 @@ const publicDir = path.join(repoRoot, "public");
 const sitemapPath = path.join(publicDir, "sitemap.xml");
 const SITE_URL = "https://maniramezan.com";
 
+const mediumImages = {
+  "1*fZW0jhUBp7A6RVzMROJZmg.png": [1018, 962, "Finder context menu with Show Package Contents selected for an Xcode project."],
+  "1*4Nk1n75B89l_380kxJqtLw.png": [1024, 1055, "The PBXProject section of project.pbxproj, including TargetAttributes and the list of targets."],
+  "1*gS1ontnjr-iCpcwagkcgJw.png": [1024, 1055, "The same target identifier appears in TargetAttributes and in the list of targets."],
+  "1*OQo8Z9dtlRWkn4MGZYx4Kw.png": [906, 616, "The first target has ProvisioningStyle set to Automatic. The second target is missing that setting."],
+  "1*8YWaVOdFa5xBF0taRhd8vA.png": [716, 500, "Both targets now have ProvisioningStyle set to Automatic."],
+  "1*cDvTnxFidg2zibenbx29FQ.png": [502, 502, "Unit tests form the wide base, integration tests are in the middle, and functional tests are at the top."],
+  "1*yvFcZUaE4b1xgWpWviwv9A.gif": [720, 1280, "A person tries to open an umbrella.", "Show umbrella animation"],
+  "1*yya33ccwUgvzgkqFQlm69g.gif": [480, 264, "A bolt and latch on a door illustrate the difference between testing parts and testing how they fit together.", "Show door latch animation"],
+  "1*PIcSLKip06eGTTGAvEnXFw.jpeg": [363, 570, "Owl meme captioned ‘It works on my machine, but we’re not shipping your machine.’"],
+  "1*p-K1j479vJqi_IPEHVpwxA.png": [1024, 552, "Xcode’s scheme editor shows Execute in parallel and Randomize execution order in the test target options."],
+  "1*eu1KPqeFrxdqf1rJMwz3GA.png": [1024, 370, "Xcode Run arguments include a UserDefaults override for ShouldShowInitialAnimation."],
+  "1*b50JCT7dFuKSEP_-fsrwDA.png": [1024, 421, "The Test scheme lists its own launch arguments and environment variables."],
+};
+
 function slugify(value) {
   return value
     .normalize("NFKD")
@@ -165,6 +180,17 @@ function cleanMediumHtml(html, slug) {
 
   // Remove Medium tracking pixel.
   output = output.replace(/<img[^>]+medium\.com\/_\/stat[^>]*>/gi, "");
+  output = output.replace(/<img\b[^>]*\bsrc="(https:\/\/cdn-images-1\.medium\.com\/[^"]+)"[^>]*>/gi, (image, src) => {
+    const filename = src.split("/").at(-1);
+    const metadata = mediumImages[filename];
+    if (!metadata) return image;
+
+    const [width, height, alt, animationLabel] = metadata;
+    const accessibleImage = `<img src="${src}" width="${width}" height="${height}" alt="${alt}" loading="lazy" decoding="async" />`;
+    return animationLabel
+      ? `<details class="article-demo"><summary>${animationLabel}</summary>${accessibleImage}</details>`
+      : accessibleImage;
+  });
 
   if (slug === "writing-reliable-tests-in-ios-e87cdbe2a10c") {
     // Remove off-site intro line so the post reads cleanly in-site.
@@ -177,7 +203,8 @@ function cleanMediumHtml(html, slug) {
       .replace("e.i Enterprise and App Store", "e.g. Enterprise and App Store")
       .replace("looks like something like:", "looks like this:")
       .replace("Atuomatic / Manual", "Automatic / Manual")
-      .replace("we’re intersted in is named", "we’re interested in is named");
+      .replace("we’re intersted in is named", "we’re interested in is named")
+      .replace("https://developer.apple.com/legacy/library/documentation/Darwin/Reference/ManPages/man1/xcodebuild.1.html", "https://developer.apple.com/documentation/xcode/xcode-command-line-tool-reference");
   }
 
   return output.trim();

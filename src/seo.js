@@ -29,7 +29,7 @@ export const pageMeta = {
   "/resume": {
     title: `Resume | ${siteName}`,
     description:
-      "Mani Ramezan’s resume: 12+ years in native iOS architecture, consumer applications, performance optimization, full-stack development, and technical leadership.",
+      "Mani Ramezan’s resume and projects, including mobile engineering leadership, open-source developer tooling, App Store Connect and Google Play MCPs, and Jot.",
     schema: "profile"
   }
 };

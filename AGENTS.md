@@ -116,10 +116,11 @@ All user-facing copy that isn't a blog post lives in `src/data/profile.js`:
 - `socials` — ordered list of social icon links shown in the header/footer
 - `highlights` — bullet points in the "Current Focus" sidebar
 - `talks` — conference talk entries
-- `openSourceGroups` — open-source orgs, each with a one-line `description` and a `projects` array; collapsed on the resume page behind a single "Show all N repos" toggle
+- `resumeProjectGroups` — public projects grouped into MCPs, tooling, libraries, and apps
 - `podcasts` — podcast appearances
 - `resumeExperience` — reverse-chronological roles (`title`, `company`, `companyUrl?`, `period`, `notes[]`)
 - `resumeSkillGroups` — `{ label, skills[] }` rows on the Skills section
+- `resumeEducation` — schools, degrees, and graduation years
 
 Notes on the resume page:
 
