@@ -89,8 +89,16 @@ function normalizePublishedAt(value) {
   return value instanceof Date ? value.toISOString() : String(value);
 }
 
+// Cut at a word boundary so excerpts never end mid-word.
+function excerptFromText(text, maxLength = 220) {
+  if (text.length <= maxLength) return text;
+  const cut = text.slice(0, maxLength - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:.—–-]+$/, "")}…`;
+}
+
 function excerptFromMarkdown(markdown) {
-  return stripMarkdown(markdown).slice(0, 220).trim();
+  return excerptFromText(stripMarkdown(markdown));
 }
 
 async function readOptionalFile(filePath) {
@@ -248,7 +256,7 @@ function parseMediumPosts(feedXml) {
       }
 
       const cleanedHtml = cleanMediumHtml(encodedHtml, slug);
-      const excerpt = stripTags(cleanedHtml).slice(0, 220).trim();
+      const excerpt = excerptFromText(stripTags(cleanedHtml));
 
       return {
         id: `post-${slug}`,

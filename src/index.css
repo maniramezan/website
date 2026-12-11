@@ -142,8 +142,8 @@
   .home-hero { padding-block: 64px 64px; border-bottom: 1px solid var(--border); }
   .hero-eyebrow { display: flex; align-items: center; gap: 0.7rem; font-size: 0.88rem; color: var(--text-muted); }
   .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-rose); flex-shrink: 0; }
-  .home-hero h1 { margin-top: 38px; font: 400 clamp(3.4rem, 7.7vw, 6.6rem)/1.04 "Newsreader", Georgia, serif; letter-spacing: -0.055em; }
-  .home-hero h1 em { color: var(--accent-lilac); font-weight: 400; }
+  .home-hero .hero-title { margin-top: 38px; font: 400 clamp(3.4rem, 7.7vw, 6.6rem)/1.04 "Newsreader", Georgia, serif; letter-spacing: -0.055em; }
+  .home-hero .hero-title em { color: var(--accent-lilac); font-weight: 400; }
   .hero-bottom { display: flex; gap: 2.5rem; align-items: end; justify-content: space-between; margin-top: 36px; }
   .hero-introduction { max-width: 530px; font-size: 1.125rem; line-height: 1.85; color: var(--text-muted); text-wrap: pretty; }
   .hero-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.85rem; flex-shrink: 0; }
@@ -484,7 +484,7 @@
   .home-columns { gap: 36px; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
   .about-sidebar { padding-left: 28px; }
   .section-heading { flex-wrap: wrap; gap: 0; }
-  .home-hero h1 { font-size: clamp(3.4rem, 8.4vw, 6.6rem); }
+  .home-hero .hero-title { font-size: clamp(3.4rem, 8.4vw, 6.6rem); }
   .header-inner { gap: 1.5rem; }
   .main-nav { gap: 1.4rem; }
 }
@@ -536,7 +536,7 @@
   .nav-indicator { bottom: 6px; }
   .home-hero { padding-top: 30px; }
   .hero-eyebrow { flex-wrap: wrap; font-size: 0.75rem; gap: 8px; }
-  .home-hero h1 { margin-top: 28px; font-size: clamp(2.75rem, 9.3vw, 4.8rem); line-height: 1.1; letter-spacing: -0.045em; }
+  .home-hero .hero-title { margin-top: 28px; font-size: clamp(2.75rem, 9.3vw, 4.8rem); line-height: 1.1; letter-spacing: -0.045em; }
   .hero-introduction { font-size: 1rem; line-height: 1.85; }
   .hero-actions { flex-wrap: wrap; gap: 8px 20px; }
   .hero-cta { font-size: 0.85rem; gap: 12px; padding-inline: 14px; }

@@ -4,12 +4,12 @@
 // crawlers and link previews see real content without running JavaScript.
 //
 // Cloudflare's static assets serve `/blogs` from `blogs.html` and `/blog/<slug>`
-// from `blog/<slug>.html`; any other path falls back to index.html, which main.jsx
-// detects (data-prerendered-path mismatch) and renders client-side instead.
+// from `blog/<slug>.html`; any other path gets 404.html with a 404 status, which
+// main.jsx detects (data-prerendered-path mismatch) and renders client-side.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { pageMeta, postMeta, renderMetaTags } from "../src/seo.js";
+import { notFoundMeta, pageMeta, postMeta, renderMetaTags } from "../src/seo.js";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(repoRoot, "dist");
@@ -27,15 +27,18 @@ const { render } = await import(pathToFileURL(serverEntry).href);
 const { posts } = JSON.parse(await readFile(blogPostsPath, "utf8"));
 const pages = [
   ...Object.entries(pageMeta).map(([route, meta]) => ({ route, meta })),
-  ...posts.map(post => ({ route: `/blog/${post.slug}`, meta: postMeta(post) }))
+  ...posts.map(post => ({ route: `/blog/${post.slug}`, meta: postMeta(post) })),
+  // Served by Cloudflare with a 404 status for any path without a file of its own
+  // (not_found_handling = "404-page" in wrangler.toml).
+  { route: "/404", meta: notFoundMeta, outFile: "404.html" }
 ];
 
-for (const { route, meta } of pages) {
+for (const { route, meta, outFile: fileName } of pages) {
   const appHtml = await render(route);
   const html = template
     .replace(metaBlockPattern, () => renderMetaTags(route, meta))
     .replace(rootPlaceholder, () => `<div id="root" data-prerendered-path="${route}">${appHtml}</div>`);
-  const outFile = path.join(distDir, route === "/" ? "index.html" : `${route.slice(1)}.html`);
+  const outFile = path.join(distDir, fileName ?? (route === "/" ? "index.html" : `${route.slice(1)}.html`));
   await mkdir(path.dirname(outFile), { recursive: true });
   await writeFile(outFile, html, "utf8");
 }

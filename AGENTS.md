@@ -43,7 +43,7 @@ Only the top level of `src/content/blogs/` is globbed by the app, so drafts (`pu
 
 Every route is prerendered at build time. `vite build --ssr src/entry-server.jsx` produces `dist-server/`, and `scripts/prerender.mjs` renders each route (static pages from `pageMeta`, plus every post) into `dist/<route>.html`, e.g. `dist/blogs.html`, `dist/blog/<slug>.html`. Each file gets the rendered markup inside `<div id="root" data-prerendered-path="…">` and a rewritten `<!-- page-meta:start/end -->` block (title, description, canonical, Open Graph, Twitter, JSON-LD) from `src/seo.js`.
 
-`main.jsx` hydrates when `data-prerendered-path` matches the current path; otherwise (dev server, or `index.html` served for an unknown path) it clears the markup and renders client-side. Keep the render deterministic so hydration matches:
+`main.jsx` hydrates when `data-prerendered-path` matches the current path; otherwise (dev server, or `404.html` served for an unknown path) it clears the markup and renders client-side. Keep the render deterministic so hydration matches:
 
 - No `window`/`document` access during render or at module scope in `App.jsx` — only in effects, event handlers, or guarded helpers.
 - The theme is read through `useSyncExternalStore`, with `"light"` as the server snapshot.
@@ -52,7 +52,7 @@ Every route is prerendered at build time. `vite build --ssr src/entry-server.jsx
 
 On the client, `usePageMeta()` in `App.jsx` updates title, description, canonical, and OG tags on navigation; every page component must call it. Add new static routes to `pageMeta` in `src/seo.js`. JSON-LD is only emitted in the prerendered HTML: `ProfilePage` + `Person` on `/` and `/resume`, `BlogPosting` on posts, `WebPage` elsewhere. The single `Person` entity (`#person`) lists `profile.links` as `sameAs`, and social icons use `rel="me"`.
 
-The site deploys to Cloudflare Workers static assets (`wrangler.toml`). `not_found_handling = "single-page-application"` serves `index.html` for unknown paths so client routes don't 404.
+The site deploys to Cloudflare Workers static assets (`wrangler.toml`). Every real route has its own prerendered file, so `not_found_handling = "404-page"` serves the prerendered `dist/404.html` with a real 404 status for unknown paths (no soft 404s). Any new route must be prerendered, or it will 404.
 
 Keep the initial bundle lean: `src/markdown.js` and `posthog-js` are both dynamically imported (`loadMarkdownModule()`, `loadPosthog()`) because most visitors never open a post. Don't hoist either back to module scope.
 

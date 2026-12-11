@@ -3,6 +3,7 @@ export const profile = {
   firstName: "Mani",
   role: "Founder, Arjang Consulting",
   email: "mani@arjangconsulting.com",
+  location: { locality: "Brooklyn", region: "NY", country: "US" },
   shortBio:
     "Staff software engineer and hands-on tech lead with 12+ years building mobile apps at Capital One, LinkedIn, and Amazon. I lead cross-functional initiatives, mentor engineers, and build native mobile products and developer tools for testing, release automation, and AI-assisted workflows.",
   links: {
@@ -365,7 +366,7 @@ export const siteCopy = {
     { to: "/resume", label: "Resume" }
   ],
   home: {
-    eyebrow: "Engineer, founder & writer",
+    eyebrow: "Staff mobile engineer & founder",
     headline: "Building software.",
     headlineAccent: "Sharing what works.",
     introduction: "I’m Mani, a staff-level iOS engineer and founder. I build mobile products, lead teams, and share what I learn along the way.",

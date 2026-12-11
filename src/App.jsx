@@ -553,8 +553,8 @@ function HomePage() {
   return (
     <main id="main-content" tabIndex={-1} className="site-shell home-page">
       <header className="home-hero">
-        <p className="hero-eyebrow"><span className="status-dot" aria-hidden="true" />{copy.eyebrow}</p>
-        <h1>{copy.headline}<br /><em>{copy.headlineAccent}</em></h1>
+        <h1 className="hero-eyebrow"><span className="status-dot" aria-hidden="true" />{profile.name} · {copy.eyebrow}</h1>
+        <p className="hero-title">{copy.headline}<br /><em>{copy.headlineAccent}</em></p>
         <div className="hero-bottom">
           <p className="hero-introduction">{copy.introduction}</p>
           <div className="hero-actions">

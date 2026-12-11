@@ -2,18 +2,27 @@
 // navigation) and scripts/prerender.mjs (static HTML per route, so crawlers and
 // social cards that don't run JavaScript still see the right tags).
 // Keep this module free of Vite-only imports so Node can load it directly.
-import { profile } from "./data/profile.js";
+import { profile, resumeEducation } from "./data/profile.js";
 
 export const siteUrl = "https://maniramezan.com";
 export const siteName = "Mani Ramezan";
 export const ogImage = `${siteUrl}/og-image.png`;
 
 const homeDescription =
-  "Mani Ramezan — staff-level iOS engineer, founder of Arjang Consulting, and mobile tech lead at Capital One. Writing on native mobile architecture, performance, and developer tooling.";
+  "Mani Ramezan is a staff mobile engineer, Capital One tech lead, and Arjang Consulting founder, writing on iOS and Android architecture, testing, and tooling.";
+
+// Search results show roughly 155 characters; cut longer text at a word boundary.
+export function truncateDescription(text, maxLength = 155) {
+  const clean = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLength) return clean;
+  const cut = clean.slice(0, maxLength - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:.—–-]+$/, "")}…`;
+}
 
 export const pageMeta = {
   "/": {
-    title: `${siteName} — Founder, Arjang Consulting`,
+    title: `${siteName} — Staff Mobile Engineer & Tech Lead`,
     description: homeDescription,
     schema: "profile"
   },
@@ -24,7 +33,7 @@ export const pageMeta = {
   "/talks": {
     title: `Talks | ${siteName}`,
     description:
-      "Conference talks by Mani Ramezan on modularization, testing, Xcode tooling, and release automation."
+      "Talks by Mani Ramezan on Swift modularization, reliable iOS tests, Xcode tooling, and release automation."
   },
   "/resume": {
     title: `Resume | ${siteName}`,
@@ -43,7 +52,7 @@ export const notFoundMeta = {
 export function postMeta(post) {
   return {
     title: `${post.title} | ${siteName}`,
-    description: post.excerpt,
+    description: truncateDescription(post.excerpt),
     type: "article",
     headline: post.title,
     publishedAt: post.publishedAt ? new Date(post.publishedAt).toISOString() : null
@@ -62,8 +71,18 @@ const person = {
   "@id": personId,
   name: profile.name,
   url: `${siteUrl}/`,
-  jobTitle: "Founder",
-  worksFor: { "@type": "Organization", name: "Arjang Consulting", url: "https://arjang.consulting" },
+  jobTitle: ["Tech Lead", "Founder"],
+  worksFor: [
+    { "@type": "Organization", name: "Capital One", url: "https://www.capitalone.com" },
+    { "@type": "Organization", name: "Arjang Consulting", url: "https://arjang.consulting" }
+  ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: profile.location.locality,
+    addressRegion: profile.location.region,
+    addressCountry: profile.location.country
+  },
+  alumniOf: resumeEducation.map(({ school }) => ({ "@type": "CollegeOrUniversity", name: school })),
   description: homeDescription,
   knowsAbout: [
     "iOS development",
@@ -71,7 +90,10 @@ const person = {
     "Mobile architecture",
     "Test automation",
     "CI/CD",
+    "Android development",
+    "Kotlin Multiplatform",
     "Developer tooling",
+    "Model Context Protocol",
     "AI-assisted development"
   ],
   sameAs: Object.values(profile.links)
@@ -88,8 +110,9 @@ function structuredData(path, meta) {
       url,
       mainEntityOfPage: url,
       image: ogImage,
-      ...(meta.publishedAt ? { datePublished: meta.publishedAt } : {}),
-      author: { "@type": "Person", "@id": personId, name: profile.name, url: `${siteUrl}/` }
+      ...(meta.publishedAt ? { datePublished: meta.publishedAt, dateModified: meta.publishedAt } : {}),
+      author: { "@type": "Person", "@id": personId, name: profile.name, url: `${siteUrl}/` },
+      publisher: { "@id": personId }
     };
   }
   if (meta.schema === "profile") {

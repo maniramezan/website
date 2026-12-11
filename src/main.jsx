@@ -11,8 +11,8 @@ const app = (
 );
 
 // scripts/prerender.mjs stamps each page with the route it was built for. Hydrate
-// when that matches; otherwise (dev server, or index.html served as the fallback for
-// an unknown path) discard the static markup and render from scratch.
+// when that matches; otherwise (dev server, or 404.html served for an unknown path)
+// discard the static markup and render from scratch.
 const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
 if (container.dataset.prerenderedPath === currentPath) {
   ReactDOM.hydrateRoot(container, app);
